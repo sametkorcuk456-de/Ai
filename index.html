@@ -9,87 +9,35 @@
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 [hidden]{display:none!important}
-body{
-  font-family:Roboto,system-ui,sans-serif;
-  background:#000;color:#fff;height:100dvh;
-  display:flex;flex-direction:column
-}
+body{font-family:Roboto,system-ui,sans-serif;background:#000;color:#fff;height:100dvh;display:flex;flex-direction:column}
 button,input,select{font:inherit;color:#fff;border:0;outline:0}
 button{cursor:pointer;background:#303030}
-.round{
-  width:46px;height:46px;border-radius:50%;
-  border:1px solid #444;font-size:22px
-}
-header{
-  display:flex;justify-content:space-between;padding:14px
-}
+header{display:flex;justify-content:space-between;padding:14px}
+.round{width:46px;height:46px;border-radius:50%;border:1px solid #444;font-size:22px}
 main{flex:1;overflow-y:auto;padding:0 14px}
-#home{
-  display:flex;flex-direction:column;
-  align-items:center;justify-content:center;
-  min-height:100%;text-align:center
-}
-#home h1{
-  font-weight:400;font-size:clamp(24px,7vw,40px);
-  line-height:1.8
-}
+#home{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:100%;text-align:center}
+#home h1{font-weight:400;font-size:clamp(24px,7vw,40px);line-height:1.8}
 canvas{width:min(88vw,46vh);height:min(88vw,46vh)}
-.msg{
-  max-width:88%;width:fit-content;
-  margin:10px 0;padding:11px 15px;
-  border-radius:18px;white-space:pre-wrap;
-  overflow-wrap:anywhere;line-height:1.5
-}
+.msg{max-width:88%;width:fit-content;margin:10px 0;padding:11px 15px;border-radius:18px;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.5}
 .user{background:#303030;margin-left:auto}
 .ai{padding-left:0}
 footer{padding:10px 14px calc(14px + env(safe-area-inset-bottom))}
 #chips{font-size:13px;color:#9dd;padding:0 8px 6px}
-#form{
-  display:flex;align-items:center;gap:8px;
-  background:#303030;border:1px solid #444;
-  border-radius:30px;padding:7px 9px
-}
+#form{display:flex;align-items:center;gap:8px;background:#303030;border:1px solid #444;border-radius:30px;padding:7px 9px}
 #form input{flex:1;min-width:0;background:none}
 #plus{background:none;font-size:28px;width:36px}
-#send{
-  width:40px;height:40px;border-radius:50%;
-  background:#00b047;font-size:18px
-}
-#drawer,#modal{
-  position:fixed;inset:0;background:#000b;z-index:5
-}
-#drawer nav{
-  width:min(300px,82vw);height:100%;
-  background:#171717;padding:20px 10px;overflow-y:auto
-}
-#drawer button{
-  display:block;width:100%;text-align:left;
-  background:none;padding:14px;border-radius:10px
-}
+#send{width:40px;height:40px;border-radius:50%;background:#00b047;font-size:18px}
+#drawer,#modal{position:fixed;inset:0;background:#000b;z-index:5}
+#drawer nav{width:min(300px,82vw);height:100%;background:#171717;padding:20px 10px;overflow-y:auto}
+#drawer button{display:block;width:100%;text-align:left;background:none;padding:14px;border-radius:10px}
 #drawer button:active{background:#303030}
-#modal{
-  display:flex;align-items:center;
-  justify-content:center;padding:16px
-}
-#box{
-  background:#1c1c1c;border-radius:18px;
-  padding:20px;width:100%;max-width:380px;
-  max-height:90dvh;overflow-y:auto
-}
+#modal{display:flex;align-items:center;justify-content:center;padding:16px}
+#box{background:#1c1c1c;border-radius:18px;padding:20px;width:100%;max-width:380px;max-height:90dvh;overflow-y:auto}
 #box h2{margin-bottom:12px;font-size:20px}
-#box input,#box select{
-  width:100%;background:#303030;
-  padding:13px;border-radius:10px;margin:6px 0
-}
-#box button{
-  width:100%;padding:13px;
-  border-radius:10px;margin-top:8px
-}
+#box input,#box select{width:100%;background:#303030;padding:13px;border-radius:10px;margin:6px 0}
+#box button{width:100%;padding:13px;border-radius:10px;margin-top:8px}
 #box .main{background:#00b047}
-#box .row{
-  display:flex;justify-content:space-between;
-  gap:8px;text-align:left
-}
+#box .row{display:flex;justify-content:space-between;gap:8px;text-align:left}
 #box .sel{outline:2px solid #00b047}
 #box p{color:#aaa;font-size:13px;margin:6px 0}
 </style>
@@ -98,789 +46,683 @@ footer{padding:10px 14px calc(14px + env(safe-area-inset-bottom))}
 <body>
 
 <header>
-  <button class="round" id="gear" aria-label="Ayarlar">⚙</button>
-  <button class="round" id="newBtn" aria-label="Yeni sohbet">✎</button>
+<button class="round" id="gear">⚙</button>
+<button class="round" id="newBtn">✎</button>
 </header>
 
 <main id="main">
-  <div id="home">
-    <h1>Hazırsan, Başlayayım<br><span id="who"></span></h1>
-    <canvas id="orb"></canvas>
-  </div>
-  <div id="chat"></div>
+<div id="home">
+<h1>Hazırsan, Başlayayım<br><span id="who"></span></h1>
+<canvas id="orb"></canvas>
+</div>
+<div id="chat"></div>
 </main>
 
 <footer>
-  <div id="chips"></div>
-  <form id="form">
-    <button type="button" id="plus" aria-label="Dosya ekle">+</button>
-    <input id="q" placeholder="NovaGPT'ye sor..." autocomplete="off">
-    <button id="send" aria-label="Gönder">🎙</button>
-  </form>
-
-  <input type="file" id="file" multiple hidden
-  accept="image/*,.txt,.md,.csv,.json,.js,.py,.html,.css,.java,.c,.cpp,.sh,.xml,.log">
+<div id="chips"></div>
+<form id="form">
+<button type="button" id="plus">+</button>
+<input id="q" placeholder="NovaGPT'ye sor..." autocomplete="off">
+<button id="send">🎙</button>
+</form>
+<input type="file" id="file" multiple hidden
+accept="image/*,.txt,.md,.csv,.json,.js,.py,.html,.css,.java,.c,.cpp,.sh,.xml,.log">
 </footer>
 
 <div id="drawer" hidden>
 <nav>
-  <button data-a="key">🔑 Groq API anahtarı</button>
-  <button data-a="cloud">☁️ Buluta kaydet</button>
-  <button data-a="profile">👤 Profili düzenle</button>
-  <button data-a="old">💬 Eski sohbetler</button>
-  <button data-a="new">✏️ Yeni sohbet</button>
-  <button data-a="plan">⭐ Model seç</button>
-  <button data-a="logout">🚪 Çıkış yap</button>
+<button data-a="cloud">☁️ Buluta kaydet</button>
+<button data-a="profile">👤 Profili düzenle</button>
+<button data-a="old">💬 Eski sohbetler</button>
+<button data-a="new">✏️ Yeni sohbet</button>
+<button data-a="plan">⭐ Model seç</button>
+<button data-a="logout">🚪 Çıkış yap</button>
 </nav>
 </div>
 
-<div id="modal" hidden>
-  <div id="box"></div>
-</div>
+<div id="modal" hidden><div id="box"></div></div>
 
 <script>
 
-/* ---------- GROQ AYARLARI ---------- */
+/* =================================
+   NOVAGPT GROQ API AYARLARI
+================================= */
 
-const API_URL = "https://api.groq.com/openai/v1/chat/completions";
+// API anahtarını buraya yaz:
+const API_KEY = "gsk_ORNEK_API_123456";
 
+// Groq API
+const API_URL =
+"https://api.groq.com/openai/v1/chat/completions";
+
+// Modeller
 const PLANS = {
-  "Free": "openai/gpt-oss-20b",
-  "Çalışkan": "llama-3.3-70b-versatile",
-  "Pro": "openai/gpt-oss-120b",
-  "Max": "qwen/qwen3.8-27b"
+  "Free":"openai/gpt-oss-20b",
+  "Çalışkan":"llama-3.3-70b-versatile",
+  "Pro":"openai/gpt-oss-120b"
 };
 
-// Görsel analiz modeli
-const VISION = "qwen/qwen3.8-27b";
+// Görsel model
+const VISION = "meta-llama/llama-4-scout-17b-16e-instruct";
 
-/* ---------- VERİLER ---------- */
+/* =================================
+   VERİLER
+================================= */
 
 const $ = id => document.getElementById(id);
 
 const load = () => {
-  try {
-    return JSON.parse(localStorage.getItem("nova")) || {};
-  } catch {
-    return {};
-  }
+try{
+return JSON.parse(localStorage.getItem("nova")) || {};
+}catch{
+return {};
+}
 };
 
 let S = {
-  name:"",
-  gender:"",
-  key:"",
-  plan:"Free",
-  chats:[],
-  ...load()
+name:"",
+gender:"",
+plan:"Free",
+chats:[],
+...load()
 };
 
 let chat = null;
 let files = [];
 let busy = false;
 
-/* ---------- KAYDETME ---------- */
-
 function save(){
-  const chats = S.chats.map(c => ({
-    ...c,
-    messages:c.messages.map(m => ({
-      role:m.role,
-      content:m.content,
-      show:m.show
-    }))
-  }));
+const chats = S.chats.map(c=>({
+...c,
+messages:c.messages.map(m=>({
+role:m.role,
+content:m.content,
+show:m.show
+}))
+}));
 
-  try {
-    localStorage.setItem("nova",JSON.stringify({...S,chats}));
-  } catch {
-    alert("Telefon hafızası doldu, eski sohbetler kaydedilemedi.");
-  }
+try{
+localStorage.setItem("nova",JSON.stringify({...S,chats}));
+}catch{
+alert("Telefon hafızası doldu.");
 }
-
-/* ---------- ELEMENT ---------- */
+}
 
 function el(tag,props={},parent){
-  const e = Object.assign(document.createElement(tag),props);
-  if(parent) parent.appendChild(e);
-  return e;
+const e=Object.assign(document.createElement(tag),props);
+if(parent)parent.appendChild(e);
+return e;
 }
 
-/* ---------- ARAYÜZ ---------- */
+/* =================================
+   ARAYÜZ
+================================= */
 
 function render(){
-  $("who").textContent =
-    S.name ? S.name + (S.gender==="kadin" ? " Hanım" : " Bey") : "";
+$("who").textContent=
+S.name ? S.name+(S.gender==="kadin"?" Hanım":" Bey"):"";
 
-  $("chat").textContent = "";
-  $("home").hidden = !!chat;
+$("chat").textContent="";
+$("home").hidden=!!chat;
 
-  (chat ? chat.messages : []).forEach(m => {
-    bubble(m.role,m.show ?? m.content);
-  });
+(chat?chat.messages:[]).forEach(m=>{
+bubble(m.role,m.show??m.content);
+});
 }
 
 function bubble(role,text){
-  const d = el("div",{
-    className:"msg "+(role==="user" ? "user":"ai"),
-    textContent:text
-  },$("chat"));
+const d=el("div",{
+className:"msg "+(role==="user"?"user":"ai"),
+textContent:text
+},$("chat"));
 
-  $("main").scrollTop = $("main").scrollHeight;
-  return d;
+$("main").scrollTop=$("main").scrollHeight;
+return d;
 }
 
-/* ---------- PENCERELER ---------- */
+/* =================================
+   MODAL
+================================= */
 
 function modal(title,closable=true){
-  const b = $("box");
-  b.textContent = "";
+const b=$("box");
+b.textContent="";
 
-  el("h2",{textContent:title},b);
-  $("modal").hidden = false;
+el("h2",{textContent:title},b);
+$("modal").hidden=false;
 
-  if(closable){
-    el("button",{textContent:"Kapat",onclick:close},b);
-  }
+if(closable){
+el("button",{textContent:"Kapat",onclick:close},b);
+}
 
-  const body = el("div");
-  b.insertBefore(body,b.children[1] || null);
-
-  return body;
+const body=el("div");
+b.insertBefore(body,b.children[1]||null);
+return body;
 }
 
 function close(){
-  $("modal").hidden = true;
+$("modal").hidden=true;
 }
 
-/* ---------- PROFİL ---------- */
+/* =================================
+   PROFİL
+================================= */
 
 function profileForm(body,done){
-  const name = el("input",{
-    placeholder:"İsim",
-    value:S.name
-  },body);
+const name=el("input",{
+placeholder:"İsim",
+value:S.name
+},body);
 
-  const gender = el("select",{},body);
+const gender=el("select",{},body);
 
-  [
-    ["","Cinsiyet seç"],
-    ["erkek","Erkek"],
-    ["kadin","Kız"]
-  ].forEach(([v,t]) => {
-    el("option",{value:v,textContent:t},gender);
-  });
+[
+["","Cinsiyet seç"],
+["erkek","Erkek"],
+["kadin","Kız"]
+].forEach(([v,t])=>{
+el("option",{value:v,textContent:t},gender);
+});
 
-  gender.value = S.gender;
+gender.value=S.gender;
 
-  el("button",{
-    className:"main",
-    textContent:"Devam",
-    onclick(){
-      if(!name.value.trim() || !gender.value){
-        return alert("İsim ve cinsiyet gerekli.");
-      }
-
-      S.name = name.value.trim();
-      S.gender = gender.value;
-
-      save();
-      render();
-      done();
-    }
-  },body);
+el("button",{
+className:"main",
+textContent:"Devam",
+onclick(){
+if(!name.value.trim()||!gender.value){
+return alert("İsim ve cinsiyet gerekli.");
 }
 
-/* ---------- GROQ API ANAHTARI ---------- */
+S.name=name.value.trim();
+S.gender=gender.value;
 
-function keyForm(first){
-  const body = modal("Groq API anahtarı",!first);
-
-  el("p",{
-    textContent:
-      "Groq hesabından API anahtarını al. Anahtar gsk_ ile başlar. Bu cihazda saklanır."
-  },body);
-
-  const k = el("input",{
-    type:"password",
-    placeholder:"gsk_...",
-    value:S.key
-  },body);
-
-  el("button",{
-    className:"main",
-    textContent:"Kaydet",
-    onclick(){
-      if(!k.value.trim().startsWith("gsk_")){
-        return alert("Geçerli bir Groq API anahtarı gir. gsk_ ile başlamalı.");
-      }
-
-      S.key = k.value.trim();
-      save();
-      close();
-      alert("Groq API anahtarı kaydedildi ✓");
-    }
-  },body);
+save();
+render();
+done();
 }
-
-/* ---------- İLK AÇILIŞ ---------- */
+},body);
+}
 
 function onboard(){
-  if(!S.name || !S.gender){
-    profileForm(modal("Hoş geldin",false),() => keyForm(true));
-  } else if(!S.key){
-    keyForm(true);
-  }
+if(!S.name||!S.gender){
+profileForm(modal("Hoş geldin",false),close);
+}
 }
 
-/* ---------- MODEL SEÇİMİ ---------- */
+/* =================================
+   MODEL SEÇİMİ
+================================= */
 
 function planMenu(){
-  const body = modal("Model seç");
+const body=modal("Model seç");
 
-  Object.keys(PLANS).forEach(p => {
-    const b = el("button",{
-      className:"row"+(S.plan===p ? " sel":""),
-      onclick(){
-        S.plan = p;
-        save();
-        planMenu();
-      }
-    },body);
+Object.keys(PLANS).forEach(p=>{
+const b=el("button",{
+className:"row"+(S.plan===p?" sel":""),
+onclick(){
+S.plan=p;
+save();
+planMenu();
+}
+},body);
 
-    el("span",{
-      textContent:p+(S.plan===p ? " ✓":"")
-    },b);
+el("span",{
+textContent:p+(S.plan===p?" ✓":"")
+},b);
 
-    el("span",{
-      textContent:PLANS[p]
-    },b);
-  });
+el("span",{
+textContent:PLANS[p]
+},b);
+});
 }
 
-/* ---------- ESKİ SOHBETLER ---------- */
+/* =================================
+   ESKİ SOHBETLER
+================================= */
 
 function oldChats(){
-  const body = modal("Eski sohbetler");
+const body=modal("Eski sohbetler");
 
-  if(!S.chats.length){
-    el("p",{textContent:"Henüz sohbet yok."},body);
-  }
-
-  S.chats.forEach(c => {
-    const row = el("div",{className:"row"},body);
-
-    el("button",{
-      textContent:c.title,
-      onclick(){
-        if(busy) return;
-        chat = c;
-        render();
-        close();
-      }
-    },row);
-
-    el("button",{
-      textContent:"🗑",
-      style:"width:60px",
-      onclick(){
-        if(busy || !confirm("Silinsin mi?")) return;
-
-        S.chats = S.chats.filter(x => x !== c);
-
-        if(chat===c) chat=null;
-
-        save();
-        render();
-        oldChats();
-      }
-    },row);
-  });
+if(!S.chats.length){
+el("p",{textContent:"Henüz sohbet yok."},body);
 }
 
-/* ---------- BULUT YEDEĞİ ---------- */
+S.chats.forEach(c=>{
+const row=el("div",{className:"row"},body);
+
+el("button",{
+textContent:c.title,
+onclick(){
+if(busy)return;
+chat=c;
+render();
+close();
+}
+},row);
+
+el("button",{
+textContent:"🗑",
+style:"width:60px",
+onclick(){
+if(busy||!confirm("Silinsin mi?"))return;
+
+S.chats=S.chats.filter(x=>x!==c);
+if(chat===c)chat=null;
+
+save();
+render();
+oldChats();
+}
+},row);
+});
+}
+
+/* =================================
+   GITHUB BULUT YEDEĞİ
+================================= */
 
 function cloud(){
-  const body = modal("Buluta kaydet");
+const body=modal("Buluta kaydet");
 
-  el("p",{
-    textContent:
-      "Sohbetlerin GitHub hesabında gizli bir Gist'e kaydedilir. API anahtarın yedeklenmez. Sadece gist izni olan token kullan."
-  },body);
+el("p",{
+textContent:"Sohbetlerin gizli GitHub Gist'e kaydedilir. Groq API anahtarı yedeklenmez."
+},body);
 
-  const t = el("input",{
-    type:"password",
-    placeholder:"GitHub token",
-    value:S.token || ""
-  },body);
+const t=el("input",{
+type:"password",
+placeholder:"GitHub token",
+value:S.token||""
+},body);
 
-  const api = async (path,opt={}) => {
-    const r = await fetch(
-      "https://api.github.com/gists"+path,
-      {
-        ...opt,
-        headers:{
-          Authorization:"Bearer "+t.value.trim(),
-          Accept:"application/vnd.github+json"
-        }
-      }
-    );
+const api=async(path,opt={})=>{
+const r=await fetch("https://api.github.com/gists"+path,{
+...opt,
+headers:{
+Authorization:"Bearer "+t.value.trim(),
+Accept:"application/vnd.github+json"
+}
+});
 
-    if(!r.ok) throw new Error("GitHub hatası "+r.status);
+if(!r.ok)throw new Error("GitHub hatası "+r.status);
+return r.json();
+};
 
-    return r.json();
-  };
+const find=async()=>
+(await api("?per_page=100")).find(g=>g.files["nova.json"]);
 
-  const find = async () => {
-    const list = await api("?per_page=100");
-    return list.find(g => g.files["nova.json"]);
-  };
+el("button",{
+className:"main",
+textContent:"Kaydet",
+async onclick(){
+try{
+S.token=t.value.trim();
+save();
 
-  el("button",{
-    className:"main",
-    textContent:"Kaydet",
-    async onclick(){
-      try{
-        S.token = t.value.trim();
-        save();
+const data=JSON.stringify({
+name:S.name,
+gender:S.gender,
+plan:S.plan,
+chats:load().chats
+});
 
-        const data = JSON.stringify({
-          name:S.name,
-          gender:S.gender,
-          plan:S.plan,
-          chats:load().chats
-        });
+const old=await find();
 
-        const old = await find();
+await api(old?"/"+old.id:"",{
+method:old?"PATCH":"POST",
+body:JSON.stringify({
+description:"NovaGPT yedek",
+public:false,
+files:{"nova.json":{content:data}}
+})
+});
 
-        await api(old ? "/"+old.id : "",{
-          method:old ? "PATCH":"POST",
-          body:JSON.stringify({
-            description:"NovaGPT yedek",
-            public:false,
-            files:{
-              "nova.json":{content:data}
-            }
-          })
-        });
+alert("Buluta kaydedildi ✓");
+}catch(e){
+alert(e.message);
+}
+}
+},body);
 
-        alert("Buluta kaydedildi ✓");
+el("button",{
+textContent:"Buluttan geri yükle",
+async onclick(){
+try{
+S.token=t.value.trim();
 
-      }catch(e){
-        alert(e.message);
-      }
-    }
-  },body);
+const old=await find();
+if(!old)return alert("Yedek bulunamadı.");
 
-  el("button",{
-    textContent:"Buluttan geri yükle",
-    async onclick(){
-      try{
-        S.token = t.value.trim();
+const g=await api("/"+old.id);
+const f=g.files["nova.json"];
 
-        const old = await find();
+const data=JSON.parse(
+f.truncated?await(await fetch(f.raw_url)).text():f.content
+);
 
-        if(!old) return alert("Yedek bulunamadı.");
+if(!confirm("Bu cihazdaki sohbetlerin yerine yedek gelecek. Olur mu?"))return;
 
-        const g = await api("/"+old.id);
-        const f = g.files["nova.json"];
+Object.assign(S,data);
+chat=null;
+save();
+render();
+close();
 
-        const data = JSON.parse(
-          f.truncated
-          ? await (await fetch(f.raw_url)).text()
-          : f.content
-        );
-
-        if(!confirm("Bu cihazdaki sohbetlerin yerine yedek gelecek. Olur mu?")){
-          return;
-        }
-
-        Object.assign(S,data);
-        chat = null;
-
-        save();
-        render();
-        close();
-
-      }catch(e){
-        alert(e.message);
-      }
-    }
-  },body);
+}catch(e){
+alert(e.message);
+}
+}
+},body);
 }
 
-/* ---------- MENÜ ---------- */
+/* =================================
+   MENÜ
+================================= */
 
 function newChat(){
-  if(busy) return;
-
-  chat = null;
-  files = [];
-
-  showChips();
-  render();
+if(busy)return;
+chat=null;
+files=[];
+showChips();
+render();
 }
 
-const ACTIONS = {
-  key:() => keyForm(false),
-  cloud,
-  profile:() => profileForm(modal("Profili düzenle"),close),
-  old:oldChats,
-  new:newChat,
-  plan:planMenu,
+const ACTIONS={
+cloud,
+profile:()=>profileForm(modal("Profili düzenle"),close),
+old:oldChats,
+new:newChat,
+plan:planMenu,
 
-  logout(){
-    if(busy || !confirm("Çıkış yapınca bu cihazdaki her şey silinir. Emin misin?")){
-      return;
-    }
-
-    localStorage.removeItem("nova");
-    location.reload();
-  }
+logout(){
+if(busy||!confirm("Bu cihazdaki veriler silinecek. Emin misin?"))return;
+localStorage.removeItem("nova");
+location.reload();
+}
 };
 
-$("gear").onclick = () => {
-  $("drawer").hidden = false;
+$("gear").onclick=()=>$("drawer").hidden=false;
+$("newBtn").onclick=newChat;
+
+$("drawer").onclick=e=>{
+const a=e.target.dataset.a;
+
+if(a||e.target===$("drawer")){
+$("drawer").hidden=true;
+}
+
+if(a)ACTIONS[a]();
 };
 
-$("newBtn").onclick = newChat;
-
-$("drawer").onclick = e => {
-  const a = e.target.dataset.a;
-
-  if(a || e.target===$("drawer")){
-    $("drawer").hidden = true;
-  }
-
-  if(a) ACTIONS[a]();
-};
-
-/* ---------- DOSYA VE FOTOĞRAF ---------- */
+/* =================================
+   DOSYA VE FOTOĞRAF
+================================= */
 
 function showChips(){
-  $("chips").textContent =
-    files.map(f => "📎 "+f.name).join("  ");
+$("chips").textContent=
+files.map(f=>"📎 "+f.name).join("  ");
 
-  $("send").textContent =
-    $("q").value || files.length ? "➤":"🎙";
+$("send").textContent=
+$("q").value||files.length?"➤":"🎙";
 }
 
 function shrink(file){
-  return new Promise((ok,no) => {
-    const img = new Image();
+return new Promise((ok,no)=>{
+const img=new Image();
 
-    img.onload = () => {
-      const k = Math.min(
-        1,
-        1024/Math.max(img.width,img.height)
-      );
+img.onload=()=>{
+const k=Math.min(1,1024/Math.max(img.width,img.height));
 
-      const c = el("canvas",{
-        width:img.width*k,
-        height:img.height*k
-      });
+const c=el("canvas",{
+width:img.width*k,
+height:img.height*k
+});
 
-      c.getContext("2d").drawImage(
-        img,0,0,c.width,c.height
-      );
+c.getContext("2d").drawImage(img,0,0,c.width,c.height);
 
-      URL.revokeObjectURL(img.src);
+URL.revokeObjectURL(img.src);
+ok(c.toDataURL("image/jpeg",.7));
+};
 
-      ok(c.toDataURL("image/jpeg",.7));
-    };
-
-    img.onerror = () => no(new Error("Fotoğraf açılamadı"));
-
-    img.src = URL.createObjectURL(file);
-  });
+img.onerror=()=>no(new Error("Fotoğraf açılamadı"));
+img.src=URL.createObjectURL(file);
+});
 }
 
-$("plus").onclick = () => $("file").click();
+$("plus").onclick=()=>$("file").click();
 
-$("file").onchange = async () => {
-  for(const f of $("file").files){
-    try{
-      if(f.type.startsWith("image/")){
-        files.push({
-          name:f.name,
-          image:await shrink(f)
-        });
-      }
-      else if(f.size<100000){
-        files.push({
-          name:f.name,
-          text:await f.text()
-        });
-      }
-      else{
-        alert(f.name+" çok büyük (en fazla 100 KB).");
-      }
-    }catch(e){
-      alert(e.message);
-    }
-  }
+$("file").onchange=async()=>{
+for(const f of $("file").files){
+try{
+if(f.type.startsWith("image/")){
+files.push({name:f.name,image:await shrink(f)});
+}
+else if(f.size<100000){
+files.push({name:f.name,text:await f.text()});
+}
+else{
+alert(f.name+" çok büyük (en fazla 100 KB).");
+}
+}catch(e){
+alert(e.message);
+}
+}
 
-  $("file").value = "";
-  showChips();
+$("file").value="";
+showChips();
 };
 
-$("q").oninput = showChips;
+$("q").oninput=showChips;
 
-/* ---------- GROQ MESAJ GÖNDERME ---------- */
+/* =================================
+   GROQ API MESAJ GÖNDERME
+================================= */
 
-$("form").onsubmit = async e => {
-  e.preventDefault();
+$("form").onsubmit=async e=>{
+e.preventDefault();
 
-  if(busy) return;
+if(busy)return;
 
-  const text = $("q").value.trim();
+const text=$("q").value.trim();
 
-  if(!text && !files.length){
-    return listen();
-  }
+if(!text&&!files.length)return listen();
 
-  if(!S.key){
-    return keyForm(false);
-  }
+// Sabit API anahtarı kontrolü
+if(!API_KEY||API_KEY==="gsk_ORNEK_API_123456"){
+return alert("Kodun başındaki API_KEY satırına gerçek Groq anahtarını yaz.");
+}
 
-  const images = files.filter(f => f.image);
+const images=files.filter(f=>f.image);
 
-  if(images.length>3){
-    return alert("Bir seferde en fazla 3 fotoğraf gönderebilirsin.");
-  }
+const content=[
+text,
+...files.filter(f=>f.text!==undefined)
+.map(f=>`\n--- ${f.name} ---\n${f.text}`)
+].join("")||"Bu fotoğrafı anlat.";
 
-  const content = [
-    text,
-    ...files
-      .filter(f => f.text!==undefined)
-      .map(f => `\n--- ${f.name} ---\n${f.text}`)
-  ].join("") || "Bu fotoğrafı anlat.";
+const show=[
+text,
+...files.map(f=>"📎 "+f.name)
+].filter(Boolean).join("\n");
 
-  const show = [
-    text,
-    ...files.map(f => "📎 "+f.name)
-  ].filter(Boolean).join("\n");
+if(!chat){
+chat={
+title:(text||files[0].name).slice(0,30),
+messages:[]
+};
+S.chats.unshift(chat);
+}
 
-  if(!chat){
-    chat = {
-      title:(text || files[0].name).slice(0,30),
-      messages:[]
-    };
+chat.messages.push({
+role:"user",
+content,
+show
+});
 
-    S.chats.unshift(chat);
-  }
+$("q").value="";
+files=[];
+showChips();
+render();
 
-  const msg = {
-    role:"user",
-    content,
-    show
-  };
+const out=bubble("assistant","Düşünüyorum...");
+busy=true;
 
-  chat.messages.push(msg);
+try{
 
-  $("q").value = "";
-  files = [];
-  showChips();
-  render();
+const messages=[
+{
+role:"system",
+content:`Sen NovaGPT'sin. Türkçe konuş. Kullanıcı: ${S.name} ${S.gender==="kadin"?"Hanım":"Bey"}. Yardımcı, açık ve doğru cevaplar ver.`
+},
+...chat.messages.map(m=>({
+role:m.role,
+content:m.content
+}))
+];
 
-  const out = bubble("assistant","Düşünüyorum...");
+if(images.length){
+messages[messages.length-1].content=[
+{type:"text",text:content},
+...images.map(f=>({
+type:"image_url",
+image_url:{url:f.image}
+}))
+];
+}
 
-  busy = true;
+const r=await fetch(API_URL,{
+method:"POST",
+headers:{
+"Content-Type":"application/json",
+Authorization:"Bearer "+API_KEY
+},
+body:JSON.stringify({
+model:images.length?VISION:(PLANS[S.plan]||PLANS.Free),
+messages,
+max_tokens:4096
+})
+});
 
-  try{
+const j=await r.json().catch(()=>({}));
 
-    const messages = [
-      {
-        role:"system",
-        content:
-          `Sen NovaGPT'sin. Türkçe konuş. Kullanıcı: ${S.name} ${S.gender==="kadin" ? "Hanım":"Bey"}. Açık, doğru ve yardımcı cevaplar ver.`
-      },
+if(!r.ok){
+throw new Error(
+r.status+" "+
+(j.error?.message||j.detail||j.message||"API hatası")
+);
+}
 
-      ...chat.messages.map(m => ({
-        role:m.role,
-        content:m.content
-      }))
-    ];
+const answer=(j.choices?.[0]?.message?.content||"")
+.replace(/<think>[\s\S]*?<\/think>/g,"")
+.trim();
 
-    // Görsel varsa son mesaja ekle
-    if(images.length){
-      messages[messages.length-1].content = [
-        {
-          type:"text",
-          text:content
-        },
+if(!answer)throw new Error("Boş cevap geldi.");
 
-        ...images.map(f => ({
-          type:"image_url",
-          image_url:{
-            url:f.image
-          }
-        }))
-      ];
-    }
+chat.messages.push({
+role:"assistant",
+content:answer
+});
 
-    const response = await fetch(API_URL,{
-      method:"POST",
+out.textContent=answer;
 
-      headers:{
-        "Content-Type":"application/json",
-        "Authorization":"Bearer "+S.key
-      },
+}catch(err){
+chat.messages.pop();
+out.textContent="Hata: "+err.message;
+$("q").value=text;
+showChips();
+}
 
-      body:JSON.stringify({
-        model:images.length
-          ? VISION
-          : PLANS[S.plan] || PLANS.Free,
-
-        messages,
-
-        max_completion_tokens:4096
-      })
-    });
-
-    const j = await response.json().catch(() => ({}));
-
-    if(!response.ok){
-      const detail =
-        j.error?.message ||
-        j.detail ||
-        j.message ||
-        j.title ||
-        "";
-
-      throw new Error(response.status+" "+detail);
-    }
-
-    const answer = (
-      j.choices?.[0]?.message?.content || ""
-    )
-    .replace(/<think>[\s\S]*?<\/think>/g,"")
-    .trim();
-
-    if(!answer){
-      throw new Error("Boş cevap geldi, tekrar dene.");
-    }
-
-    chat.messages.push({
-      role:"assistant",
-      content:answer
-    });
-
-    out.textContent = answer;
-
-  }catch(err){
-
-    chat.messages.pop();
-
-    out.textContent = "Hata: "+err.message;
-
-    $("q").value = text;
-    showChips();
-
-  }
-
-  busy = false;
-  save();
+busy=false;
+save();
 };
 
-/* ---------- SESLE YAZMA ---------- */
+/* =================================
+   SESLE YAZMA
+================================= */
 
 function listen(){
-  const R =
-    window.SpeechRecognition ||
-    window.webkitSpeechRecognition;
+const R=window.SpeechRecognition||window.webkitSpeechRecognition;
 
-  if(!R){
-    return alert("Bu tarayıcı sesle yazmayı desteklemiyor.");
-  }
-
-  const r = new R();
-
-  r.lang = "tr-TR";
-
-  r.onresult = e => {
-    $("q").value = e.results[0][0].transcript;
-    showChips();
-  };
-
-  r.onerror = () => alert("Ses alınamadı.");
-
-  r.start();
+if(!R){
+return alert("Bu tarayıcı sesle yazmayı desteklemiyor.");
 }
 
-/* ---------- HAREKETLİ MAVİ DALGA ---------- */
+const r=new R();
+r.lang="tr-TR";
 
-const cv = $("orb");
-const g = cv.getContext("2d");
+r.onresult=e=>{
+$("q").value=e.results[0][0].transcript;
+showChips();
+};
 
-cv.width = cv.height = 600;
+r.onerror=()=>alert("Ses alınamadı.");
+r.start();
+}
+
+/* =================================
+   HAREKETLİ MAVİ DALGA
+================================= */
+
+const cv=$("orb");
+const g=cv.getContext("2d");
+
+cv.width=cv.height=600;
 
 function draw(t){
-  requestAnimationFrame(draw);
+requestAnimationFrame(draw);
 
-  if(chat) return;
+if(chat)return;
 
-  const s = t/1000;
-  const speed = busy ? 3:1;
+const s=t/1000;
+const speed=busy?3:1;
 
-  g.clearRect(0,0,600,600);
+g.clearRect(0,0,600,600);
 
-  g.save();
-  g.translate(300,300);
-  g.rotate(s*.08);
+g.save();
+g.translate(300,300);
+g.rotate(s*.08);
+g.globalCompositeOperation="lighter";
 
-  g.globalCompositeOperation = "lighter";
+for(let i=0;i<180;i++){
+const a=i/180*Math.PI*2;
 
-  for(let i=0;i<180;i++){
+const wave=
+Math.sin(a*6+s*2*speed)+
+Math.sin(a*11-s*3*speed);
 
-    const a = i/180*Math.PI*2;
+const spike=i%15===0?55:0;
 
-    const wave =
-      Math.sin(a*6+s*2*speed) +
-      Math.sin(a*11-s*3*speed);
+const len=
+90+wave*28+spike+
+Math.sin(i*7.3+s*speed)*18;
 
-    const spike = i%15===0 ? 55:0;
+const x=Math.cos(a);
+const y=Math.sin(a);
+const R=100+Math.sin(s*2*speed)*5;
 
-    const len =
-      90+wave*28+spike+
-      Math.sin(i*7.3+s*speed)*18;
+for(let d=0;d<len;d+=7){
+g.fillStyle=
+`hsla(${175+d/5},80%,55%,${.75*(1-d/(len+10))})`;
 
-    const x = Math.cos(a);
-    const y = Math.sin(a);
-
-    const R = 100+Math.sin(s*2*speed)*5;
-
-    for(let d=0;d<len;d+=7){
-
-      g.fillStyle =
-        `hsla(${175+d/5},80%,55%,${.75*(1-d/(len+10))})`;
-
-      g.fillRect(
-        x*(R+d)-2,
-        y*(R+d)-2,
-        4,4
-      );
-    }
-
-    g.fillStyle = "#8ff";
-
-    g.beginPath();
-
-    g.arc(
-      x*(R+len),
-      y*(R+len),
-      2.2,
-      0,
-      7
-    );
-
-    g.fill();
-  }
-
-  g.restore();
+g.fillRect(
+x*(R+d)-2,
+y*(R+d)-2,
+4,4
+);
 }
 
-/* ---------- BAŞLAT ---------- */
+g.fillStyle="#8ff";
+g.beginPath();
+g.arc(x*(R+len),y*(R+len),2.2,0,7);
+g.fill();
+}
+
+g.restore();
+}
+
+/* =================================
+   BAŞLAT
+================================= */
 
 render();
 onboard();
