@@ -27,19 +27,13 @@
 body {
   background:var(--bg);
   color:var(--text);
-  font-family:Arial, sans-serif;
+  font-family:Arial,sans-serif;
   height:100dvh;
   overflow:hidden;
 }
 
-button, input, textarea, select {
-  font:inherit;
-}
-
-button {
-  cursor:pointer;
-  border:0;
-}
+button,input,textarea,select { font:inherit; }
+button { cursor:pointer; border:0; }
 
 .app {
   display:flex;
@@ -137,9 +131,7 @@ button {
   font-weight:bold;
 }
 
-.profile-info {
-  min-width:0;
-}
+.profile-info { min-width:0; }
 
 .profile-name {
   font-size:14px;
@@ -231,7 +223,7 @@ button {
   height:90px;
   border-radius:50%;
   background:radial-gradient(circle at 30% 25%,#9fffff,#268dff 45%,#102e83 75%);
-  box-shadow:0 0 35px #218cff66, inset -10px -10px 25px #061b5c;
+  box-shadow:0 0 35px #218cff66,inset -10px -10px 25px #061b5c;
   animation:float 3s ease-in-out infinite;
 }
 
@@ -239,9 +231,7 @@ button {
   50% { transform:translateY(-9px); }
 }
 
-.welcome h1 {
-  font-size:30px;
-}
+.welcome h1 { font-size:30px; }
 
 .welcome p {
   color:var(--muted);
@@ -261,9 +251,7 @@ button {
   to { opacity:1; transform:translateY(0); }
 }
 
-.message.user {
-  flex-direction:row-reverse;
-}
+.message.user { flex-direction:row-reverse; }
 
 .message-avatar {
   width:34px;
@@ -302,24 +290,7 @@ button {
   border-top-left-radius:4px;
 }
 
-.bubble pre {
-  white-space:pre-wrap;
-  overflow-wrap:anywhere;
-  background:#070b12;
-  padding:12px;
-  border-radius:8px;
-  margin:8px 0;
-}
-
-.typing {
-  color:var(--muted);
-  font-size:13px;
-  padding:5px 0;
-}
-
-.input-area {
-  padding:12px 16px 18px;
-}
+.input-area { padding:12px 16px 18px; }
 
 .input-wrap {
   max-width:850px;
@@ -345,9 +316,7 @@ button {
   padding:8px;
 }
 
-#prompt::placeholder {
-  color:#718097;
-}
+#prompt::placeholder { color:#718097; }
 
 .input-bottom {
   display:flex;
@@ -356,10 +325,7 @@ button {
   gap:8px;
 }
 
-.tools {
-  display:flex;
-  gap:7px;
-}
+.tools { display:flex; gap:7px; }
 
 .tool-btn {
   background:var(--panel2);
@@ -395,9 +361,7 @@ button {
   margin-top:10px;
 }
 
-.mobile-menu {
-  display:none;
-}
+.mobile-menu { display:none; }
 
 .modal-bg {
   position:fixed;
@@ -419,9 +383,7 @@ button {
   max-width:380px;
 }
 
-.modal h2 {
-  margin-bottom:15px;
-}
+.modal h2 { margin-bottom:15px; }
 
 .modal input {
   width:100%;
@@ -434,10 +396,7 @@ button {
   margin:8px 0 15px;
 }
 
-.modal-actions {
-  display:flex;
-  gap:8px;
-}
+.modal-actions { display:flex; gap:8px; }
 
 .modal-actions button {
   flex:1;
@@ -447,9 +406,7 @@ button {
   color:white;
 }
 
-.modal-actions .cancel {
-  background:#263246;
-}
+.modal-actions .cancel { background:#263246; }
 
 @media(max-width:700px) {
   .sidebar {
@@ -462,34 +419,13 @@ button {
     box-shadow:10px 0 30px #0007;
   }
 
-  .sidebar.open {
-    left:0;
-  }
-
-  .mobile-menu {
-    display:block;
-  }
-
-  .topbar {
-    padding:0 12px;
-  }
-
-  .messages {
-    padding:18px 10px;
-  }
-
-  .bubble {
-    max-width:88%;
-    font-size:14px;
-  }
-
-  .welcome h1 {
-    font-size:25px;
-  }
-
-  .input-area {
-    padding:8px 9px 12px;
-  }
+  .sidebar.open { left:0; }
+  .mobile-menu { display:block; }
+  .topbar { padding:0 12px; }
+  .messages { padding:18px 10px; }
+  .bubble { max-width:88%; font-size:14px; }
+  .welcome h1 { font-size:25px; }
+  .input-area { padding:8px 9px 12px; }
 
   .model-select {
     max-width:145px;
@@ -515,9 +451,9 @@ button {
     <div class="history" id="history"></div>
 
     <div class="profile" onclick="openProfile()" style="cursor:pointer">
-      <div class="avatar" id="avatar">S</div>
+      <div class="avatar" id="avatar">N</div>
       <div class="profile-info">
-        <div class="profile-name" id="profileName">Kullanıcı</div>
+        <div class="profile-name" id="profileName">Nova Kullanıcısı</div>
         <div class="profile-sub">Profili düzenle</div>
       </div>
     </div>
@@ -543,7 +479,7 @@ button {
       <div class="message-list" id="messageList">
         <div class="welcome" id="welcome">
           <div class="orb"></div>
-          <h1>Merhaba, <span id="welcomeName">Samet</span>!</h1>
+          <h1>Merhaba, <span id="welcomeName">Nova Kullanıcısı</span>!</h1>
           <p>Ben NovaGPT. Sorularını sorabilir, fikirlerini paylaşabilir veya birlikte bir şeyler geliştirebiliriz.</p>
         </div>
       </div>
@@ -582,12 +518,12 @@ button {
 </div>
 
 <script>
+
 /* =====================================
    NOVAGPT GROQ AYARLARI
-   API anahtarını aşağıya yerleştir.
 ===================================== */
 
-const API_KEY = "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";
+const API_KEY = "BURAYA_GROQ_API_ANAHTARINI_YAZ";
 
 const API_URL = "https://api.groq.com/openai/v1/chat/completions";
 
@@ -614,8 +550,14 @@ let busy = false;
 
 let profile = JSON.parse(
   localStorage.getItem("nova_profile") ||
-  '{"name":"Samet"}'
+  '{"name":"Nova Kullanıcısı"}'
 );
+
+/* Eski varsayılan adı otomatik güncelle */
+if (!profile.name || profile.name === "Samet") {
+  profile.name = "Nova Kullanıcısı";
+  localStorage.setItem("nova_profile", JSON.stringify(profile));
+}
 
 const messageList = document.getElementById("messageList");
 const messagesBox = document.getElementById("messages");
@@ -627,7 +569,7 @@ const sendBtn = document.getElementById("sendBtn");
 ===================================== */
 
 function updateProfileUI() {
-  const name = profile.name || "Kullanıcı";
+  const name = profile.name || "Nova Kullanıcısı";
 
   document.getElementById("profileName").textContent = name;
   document.getElementById("avatar").textContent =
@@ -691,7 +633,6 @@ function newChat() {
   renderChat();
 
   promptInput.focus();
-
   document.getElementById("sidebar").classList.remove("open");
 }
 
@@ -753,7 +694,7 @@ function renderChat() {
     orb.className = "orb";
 
     const title = document.createElement("h1");
-    title.textContent = "Merhaba, " + (profile.name || "Kullanıcı") + "!";
+    title.textContent = "Merhaba, " + (profile.name || "Nova Kullanıcısı") + "!";
 
     const desc = document.createElement("p");
     desc.textContent =
@@ -781,7 +722,7 @@ function addMessageToDOM(role, content) {
 
   const avatar = document.createElement("div");
   avatar.className = "message-avatar";
-  avatar.textContent = role === "user" ? "S" : "N";
+  avatar.textContent = role === "user" ? "N" : "N";
 
   const bubble = document.createElement("div");
   bubble.className = "bubble";
@@ -818,7 +759,7 @@ function hideTyping() {
 async function askGroq(chat) {
   if (!API_KEY || API_KEY === "BURAYA_GROQ_API_ANAHTARINI_YAZ") {
     throw new Error(
-      "API anahtarı henüz eklenmemiş. HTML içindeki API_KEY satırına Groq anahtarını yerleştir."
+      "API anahtarı henüz eklenmemiş."
     );
   }
 
@@ -879,7 +820,6 @@ async function sendMessage() {
   }
 
   const chat = getCurrentChat();
-
   if (!chat) return;
 
   busy = true;
@@ -891,12 +831,10 @@ async function sendMessage() {
       : text;
   }
 
-  const userMessage = {
+  chat.messages.push({
     role: "user",
     content: text
-  };
-
-  chat.messages.push(userMessage);
+  });
 
   addMessageToDOM("user", text);
 
@@ -905,7 +843,6 @@ async function sendMessage() {
 
   saveConversations();
   renderHistory();
-
   showTyping();
 
   try {
@@ -922,10 +859,7 @@ async function sendMessage() {
 
   } catch (error) {
     hideTyping();
-
-    const errorText = "Hata: " + error.message;
-
-    addMessageToDOM("assistant", errorText);
+    addMessageToDOM("assistant", "Hata: " + error.message);
 
   } finally {
     busy = false;
@@ -1013,13 +947,10 @@ function initialize() {
 
   renderHistory();
   renderChat();
-
-  if (!profile.name) {
-    openProfile();
-  }
 }
 
 initialize();
+
 </script>
 
 </body>
