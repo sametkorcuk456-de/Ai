@@ -2,732 +2,1025 @@
 <!DOCTYPE html>
 <html lang="tr">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>NovaGPT</title>
 
 <style>
-*{box-sizing:border-box;margin:0;padding:0}
-[hidden]{display:none!important}
-body{font-family:Roboto,system-ui,sans-serif;background:#000;color:#fff;height:100dvh;display:flex;flex-direction:column}
-button,input,select{font:inherit;color:#fff;border:0;outline:0}
-button{cursor:pointer;background:#303030}
-header{display:flex;justify-content:space-between;padding:14px}
-.round{width:46px;height:46px;border-radius:50%;border:1px solid #444;font-size:22px}
-main{flex:1;overflow-y:auto;padding:0 14px}
-#home{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:100%;text-align:center}
-#home h1{font-weight:400;font-size:clamp(24px,7vw,40px);line-height:1.8}
-canvas{width:min(88vw,46vh);height:min(88vw,46vh)}
-.msg{max-width:88%;width:fit-content;margin:10px 0;padding:11px 15px;border-radius:18px;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.5}
-.user{background:#303030;margin-left:auto}
-.ai{padding-left:0}
-footer{padding:10px 14px calc(14px + env(safe-area-inset-bottom))}
-#chips{font-size:13px;color:#9dd;padding:0 8px 6px}
-#form{display:flex;align-items:center;gap:8px;background:#303030;border:1px solid #444;border-radius:30px;padding:7px 9px}
-#form input{flex:1;min-width:0;background:none}
-#plus{background:none;font-size:28px;width:36px}
-#send{width:40px;height:40px;border-radius:50%;background:#00b047;font-size:18px}
-#drawer,#modal{position:fixed;inset:0;background:#000b;z-index:5}
-#drawer nav{width:min(300px,82vw);height:100%;background:#171717;padding:20px 10px;overflow-y:auto}
-#drawer button{display:block;width:100%;text-align:left;background:none;padding:14px;border-radius:10px}
-#drawer button:active{background:#303030}
-#modal{display:flex;align-items:center;justify-content:center;padding:16px}
-#box{background:#1c1c1c;border-radius:18px;padding:20px;width:100%;max-width:380px;max-height:90dvh;overflow-y:auto}
-#box h2{margin-bottom:12px;font-size:20px}
-#box input,#box select{width:100%;background:#303030;padding:13px;border-radius:10px;margin:6px 0}
-#box button{width:100%;padding:13px;border-radius:10px;margin-top:8px}
-#box .main{background:#00b047}
-#box .row{display:flex;justify-content:space-between;gap:8px;text-align:left}
-#box .sel{outline:2px solid #00b047}
-#box p{color:#aaa;font-size:13px;margin:6px 0}
+:root {
+  --bg:#080b12;
+  --panel:#101622;
+  --panel2:#171f2d;
+  --border:#263246;
+  --text:#edf3ff;
+  --muted:#8996aa;
+  --blue:#42a5ff;
+  --cyan:#42e8e0;
+}
+
+* {
+  box-sizing:border-box;
+  margin:0;
+  padding:0;
+}
+
+body {
+  background:var(--bg);
+  color:var(--text);
+  font-family:Arial, sans-serif;
+  height:100dvh;
+  overflow:hidden;
+}
+
+button, input, textarea, select {
+  font:inherit;
+}
+
+button {
+  cursor:pointer;
+  border:0;
+}
+
+.app {
+  display:flex;
+  height:100dvh;
+  width:100%;
+}
+
+.sidebar {
+  width:260px;
+  background:#0c111b;
+  border-right:1px solid var(--border);
+  display:flex;
+  flex-direction:column;
+  padding:18px;
+  gap:15px;
+  flex-shrink:0;
+}
+
+.logo {
+  display:flex;
+  align-items:center;
+  gap:11px;
+  font-size:22px;
+  font-weight:bold;
+  padding:8px 4px 20px;
+}
+
+.logo-icon {
+  width:38px;
+  height:38px;
+  border-radius:13px;
+  background:linear-gradient(135deg,#167dff,#38e4d8);
+  display:grid;
+  place-items:center;
+  color:white;
+  font-size:22px;
+  box-shadow:0 0 25px #168aff55;
+}
+
+.new-chat {
+  background:linear-gradient(110deg,#167dff,#167bca);
+  color:white;
+  border-radius:12px;
+  padding:13px;
+  font-weight:bold;
+}
+
+.section-title {
+  color:var(--muted);
+  font-size:12px;
+  text-transform:uppercase;
+  letter-spacing:1px;
+  margin:10px 0 0;
+}
+
+.history {
+  overflow-y:auto;
+  flex:1;
+  display:flex;
+  flex-direction:column;
+  gap:6px;
+}
+
+.history-item {
+  color:#cbd5e5;
+  background:transparent;
+  text-align:left;
+  padding:11px;
+  border-radius:9px;
+  overflow:hidden;
+  text-overflow:ellipsis;
+  white-space:nowrap;
+}
+
+.history-item:hover,
+.history-item.active {
+  background:var(--panel2);
+}
+
+.profile {
+  border-top:1px solid var(--border);
+  padding-top:15px;
+  display:flex;
+  align-items:center;
+  gap:10px;
+}
+
+.avatar {
+  width:37px;
+  height:37px;
+  border-radius:50%;
+  background:#1c78c9;
+  display:grid;
+  place-items:center;
+  font-weight:bold;
+}
+
+.profile-info {
+  min-width:0;
+}
+
+.profile-name {
+  font-size:14px;
+  font-weight:bold;
+}
+
+.profile-sub {
+  font-size:11px;
+  color:var(--muted);
+  margin-top:4px;
+}
+
+.main {
+  flex:1;
+  display:flex;
+  flex-direction:column;
+  min-width:0;
+  position:relative;
+}
+
+.topbar {
+  height:65px;
+  border-bottom:1px solid var(--border);
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:0 22px;
+  gap:10px;
+}
+
+.top-left {
+  display:flex;
+  align-items:center;
+  gap:10px;
+}
+
+.top-title {
+  font-size:17px;
+  font-weight:bold;
+}
+
+.model-select {
+  background:var(--panel2);
+  border:1px solid var(--border);
+  color:var(--text);
+  padding:9px 12px;
+  border-radius:9px;
+  max-width:190px;
+}
+
+.icon-btn {
+  background:var(--panel2);
+  color:var(--text);
+  border:1px solid var(--border);
+  border-radius:9px;
+  width:38px;
+  height:38px;
+  font-size:17px;
+}
+
+.messages {
+  flex:1;
+  overflow-y:auto;
+  padding:25px 16px 30px;
+  scroll-behavior:smooth;
+}
+
+.message-list {
+  max-width:850px;
+  margin:auto;
+  display:flex;
+  flex-direction:column;
+  gap:23px;
+}
+
+.welcome {
+  min-height:65%;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+  gap:16px;
+  padding:25px;
+}
+
+.orb {
+  width:90px;
+  height:90px;
+  border-radius:50%;
+  background:radial-gradient(circle at 30% 25%,#9fffff,#268dff 45%,#102e83 75%);
+  box-shadow:0 0 35px #218cff66, inset -10px -10px 25px #061b5c;
+  animation:float 3s ease-in-out infinite;
+}
+
+@keyframes float {
+  50% { transform:translateY(-9px); }
+}
+
+.welcome h1 {
+  font-size:30px;
+}
+
+.welcome p {
+  color:var(--muted);
+  max-width:420px;
+  line-height:1.6;
+}
+
+.message {
+  display:flex;
+  gap:12px;
+  align-items:flex-start;
+  animation:appear .2s ease;
+}
+
+@keyframes appear {
+  from { opacity:0; transform:translateY(5px); }
+  to { opacity:1; transform:translateY(0); }
+}
+
+.message.user {
+  flex-direction:row-reverse;
+}
+
+.message-avatar {
+  width:34px;
+  height:34px;
+  flex-shrink:0;
+  border-radius:50%;
+  display:grid;
+  place-items:center;
+  font-size:14px;
+  font-weight:bold;
+  background:#173d69;
+}
+
+.message.assistant .message-avatar {
+  background:linear-gradient(135deg,#167dff,#26bfc7);
+}
+
+.bubble {
+  max-width:min(80%,700px);
+  padding:13px 16px;
+  border-radius:13px;
+  line-height:1.65;
+  font-size:15px;
+  white-space:pre-wrap;
+  overflow-wrap:anywhere;
+}
+
+.user .bubble {
+  background:#174d80;
+  border-top-right-radius:4px;
+}
+
+.assistant .bubble {
+  background:var(--panel);
+  border:1px solid var(--border);
+  border-top-left-radius:4px;
+}
+
+.bubble pre {
+  white-space:pre-wrap;
+  overflow-wrap:anywhere;
+  background:#070b12;
+  padding:12px;
+  border-radius:8px;
+  margin:8px 0;
+}
+
+.typing {
+  color:var(--muted);
+  font-size:13px;
+  padding:5px 0;
+}
+
+.input-area {
+  padding:12px 16px 18px;
+}
+
+.input-wrap {
+  max-width:850px;
+  margin:auto;
+  border:1px solid #30415a;
+  background:var(--panel);
+  border-radius:16px;
+  padding:12px;
+  box-shadow:0 8px 35px #0005;
+}
+
+#prompt {
+  width:100%;
+  resize:none;
+  min-height:45px;
+  max-height:160px;
+  border:0;
+  outline:0;
+  color:var(--text);
+  background:transparent;
+  font-size:15px;
+  line-height:1.5;
+  padding:8px;
+}
+
+#prompt::placeholder {
+  color:#718097;
+}
+
+.input-bottom {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:8px;
+}
+
+.tools {
+  display:flex;
+  gap:7px;
+}
+
+.tool-btn {
+  background:var(--panel2);
+  color:#bdc9db;
+  padding:9px 12px;
+  border-radius:9px;
+}
+
+.tool-btn:hover {
+  color:white;
+  background:#263b56;
+}
+
+.send-btn {
+  background:linear-gradient(135deg,#168dff,#20c9c7);
+  color:white;
+  border-radius:10px;
+  width:42px;
+  height:39px;
+  font-size:18px;
+  font-weight:bold;
+}
+
+.send-btn:disabled {
+  opacity:.5;
+  cursor:not-allowed;
+}
+
+.disclaimer {
+  text-align:center;
+  color:#647188;
+  font-size:11px;
+  margin-top:10px;
+}
+
+.mobile-menu {
+  display:none;
+}
+
+.modal-bg {
+  position:fixed;
+  inset:0;
+  background:#000a;
+  display:none;
+  justify-content:center;
+  align-items:center;
+  padding:20px;
+  z-index:10;
+}
+
+.modal {
+  background:#111a28;
+  border:1px solid var(--border);
+  border-radius:16px;
+  padding:22px;
+  width:100%;
+  max-width:380px;
+}
+
+.modal h2 {
+  margin-bottom:15px;
+}
+
+.modal input {
+  width:100%;
+  padding:12px;
+  background:#080e18;
+  border:1px solid var(--border);
+  border-radius:9px;
+  color:white;
+  outline:none;
+  margin:8px 0 15px;
+}
+
+.modal-actions {
+  display:flex;
+  gap:8px;
+}
+
+.modal-actions button {
+  flex:1;
+  padding:11px;
+  border-radius:9px;
+  background:#1a78d1;
+  color:white;
+}
+
+.modal-actions .cancel {
+  background:#263246;
+}
+
+@media(max-width:700px) {
+  .sidebar {
+    position:fixed;
+    z-index:5;
+    top:0;
+    bottom:0;
+    left:-270px;
+    transition:left .2s;
+    box-shadow:10px 0 30px #0007;
+  }
+
+  .sidebar.open {
+    left:0;
+  }
+
+  .mobile-menu {
+    display:block;
+  }
+
+  .topbar {
+    padding:0 12px;
+  }
+
+  .messages {
+    padding:18px 10px;
+  }
+
+  .bubble {
+    max-width:88%;
+    font-size:14px;
+  }
+
+  .welcome h1 {
+    font-size:25px;
+  }
+
+  .input-area {
+    padding:8px 9px 12px;
+  }
+
+  .model-select {
+    max-width:145px;
+    font-size:12px;
+  }
+}
 </style>
 </head>
 
 <body>
 
-<header>
-<button class="round" id="gear">⚙</button>
-<button class="round" id="newBtn">✎</button>
-</header>
+<div class="app">
 
-<main id="main">
-<div id="home">
-<h1>Hazırsan, Başlayayım<br><span id="who"></span></h1>
-<canvas id="orb"></canvas>
+  <aside class="sidebar" id="sidebar">
+    <div class="logo">
+      <div class="logo-icon">N</div>
+      NovaGPT
+    </div>
+
+    <button class="new-chat" onclick="newChat()">＋ Yeni sohbet</button>
+
+    <div class="section-title">Geçmiş sohbetler</div>
+    <div class="history" id="history"></div>
+
+    <div class="profile" onclick="openProfile()" style="cursor:pointer">
+      <div class="avatar" id="avatar">S</div>
+      <div class="profile-info">
+        <div class="profile-name" id="profileName">Kullanıcı</div>
+        <div class="profile-sub">Profili düzenle</div>
+      </div>
+    </div>
+  </aside>
+
+  <main class="main">
+
+    <header class="topbar">
+      <div class="top-left">
+        <button class="icon-btn mobile-menu" onclick="toggleSidebar()">☰</button>
+        <div class="top-title">NovaGPT</div>
+      </div>
+
+      <select class="model-select" id="model">
+        <option value="openai/gpt-oss-20b">GPT OSS 20B</option>
+        <option value="openai/gpt-oss-120b">GPT OSS 120B</option>
+        <option value="llama-3.3-70b-versatile">Llama 3.3 70B</option>
+        <option value="llama-3.1-8b-instant">Llama 3.1 8B</option>
+      </select>
+    </header>
+
+    <section class="messages" id="messages">
+      <div class="message-list" id="messageList">
+        <div class="welcome" id="welcome">
+          <div class="orb"></div>
+          <h1>Merhaba, <span id="welcomeName">Samet</span>!</h1>
+          <p>Ben NovaGPT. Sorularını sorabilir, fikirlerini paylaşabilir veya birlikte bir şeyler geliştirebiliriz.</p>
+        </div>
+      </div>
+    </section>
+
+    <footer class="input-area">
+      <div class="input-wrap">
+        <textarea id="prompt" placeholder="NovaGPT'ye bir şey sor..." rows="1"></textarea>
+
+        <div class="input-bottom">
+          <div class="tools">
+            <button class="tool-btn" onclick="startVoice()" title="Sesle yaz">🎙</button>
+            <button class="tool-btn" onclick="clearCurrentChat()" title="Sohbeti temizle">⌫</button>
+          </div>
+
+          <button class="send-btn" id="sendBtn" onclick="sendMessage()">➤</button>
+        </div>
+      </div>
+
+      <div class="disclaimer">NovaGPT yapay zekâdır. Önemli bilgileri kontrol et.</div>
+    </footer>
+
+  </main>
 </div>
-<div id="chat"></div>
-</main>
 
-<footer>
-<div id="chips"></div>
-<form id="form">
-<button type="button" id="plus">+</button>
-<input id="q" placeholder="NovaGPT'ye sor..." autocomplete="off">
-<button id="send">🎙</button>
-</form>
-<input type="file" id="file" multiple hidden
-accept="image/*,.txt,.md,.csv,.json,.js,.py,.html,.css,.java,.c,.cpp,.sh,.xml,.log">
-</footer>
-
-<div id="drawer" hidden>
-<nav>
-<button data-a="cloud">☁️ Buluta kaydet</button>
-<button data-a="profile">👤 Profili düzenle</button>
-<button data-a="old">💬 Eski sohbetler</button>
-<button data-a="new">✏️ Yeni sohbet</button>
-<button data-a="plan">⭐ Model seç</button>
-<button data-a="logout">🚪 Çıkış yap</button>
-</nav>
+<div class="modal-bg" id="profileModal">
+  <div class="modal">
+    <h2>Profilini düzenle</h2>
+    <label>Adın</label>
+    <input id="nameInput" placeholder="Adını yaz">
+    <div class="modal-actions">
+      <button class="cancel" onclick="closeProfile()">İptal</button>
+      <button onclick="saveProfile()">Kaydet</button>
+    </div>
+  </div>
 </div>
-
-<div id="modal" hidden><div id="box"></div></div>
 
 <script>
+/* =====================================
+   NOVAGPT GROQ AYARLARI
+   API anahtarını aşağıya yerleştir.
+===================================== */
 
-/* =================================
-   NOVAGPT GROQ API AYARLARI
-================================= */
+const API_KEY = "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";
 
-// API anahtarını buraya yaz:
-const API_KEY = "gsk_ORNEK_API_123456";
+const API_URL = "https://api.groq.com/openai/v1/chat/completions";
 
-// Groq API
-const API_URL =
-"https://api.groq.com/openai/v1/chat/completions";
+const DEFAULT_MODEL = "openai/gpt-oss-20b";
 
-// Modeller
-const PLANS = {
-  "Free":"openai/gpt-oss-20b",
-  "Çalışkan":"llama-3.3-70b-versatile",
-  "Pro":"openai/gpt-oss-120b"
-};
+const SYSTEM_PROMPT = `
+Sen NovaGPT adında yardımcı, doğru ve açık konuşan bir yapay zekâsın.
+Kullanıcıyla Türkçe konuş.
+Bilmediğin konularda uydurma bilgi verme.
+Gerektiğinde açıklayıcı örnekler kullan.
+Yanıtlarını anlaşılır ve düzenli yaz.
+`;
 
-// Görsel model
-const VISION = "meta-llama/llama-4-scout-17b-16e-instruct";
+/* =====================================
+   UYGULAMA VERİLERİ
+===================================== */
 
-/* =================================
-   VERİLER
-================================= */
+let conversations = JSON.parse(
+  localStorage.getItem("nova_conversations") || "[]"
+);
 
-const $ = id => document.getElementById(id);
-
-const load = () => {
-try{
-return JSON.parse(localStorage.getItem("nova")) || {};
-}catch{
-return {};
-}
-};
-
-let S = {
-name:"",
-gender:"",
-plan:"Free",
-chats:[],
-...load()
-};
-
-let chat = null;
-let files = [];
+let currentId = null;
 let busy = false;
 
-function save(){
-const chats = S.chats.map(c=>({
-...c,
-messages:c.messages.map(m=>({
-role:m.role,
-content:m.content,
-show:m.show
-}))
-}));
+let profile = JSON.parse(
+  localStorage.getItem("nova_profile") ||
+  '{"name":"Samet"}'
+);
 
-try{
-localStorage.setItem("nova",JSON.stringify({...S,chats}));
-}catch{
-alert("Telefon hafızası doldu.");
-}
-}
+const messageList = document.getElementById("messageList");
+const messagesBox = document.getElementById("messages");
+const promptInput = document.getElementById("prompt");
+const sendBtn = document.getElementById("sendBtn");
 
-function el(tag,props={},parent){
-const e=Object.assign(document.createElement(tag),props);
-if(parent)parent.appendChild(e);
-return e;
-}
-
-/* =================================
-   ARAYÜZ
-================================= */
-
-function render(){
-$("who").textContent=
-S.name ? S.name+(S.gender==="kadin"?" Hanım":" Bey"):"";
-
-$("chat").textContent="";
-$("home").hidden=!!chat;
-
-(chat?chat.messages:[]).forEach(m=>{
-bubble(m.role,m.show??m.content);
-});
-}
-
-function bubble(role,text){
-const d=el("div",{
-className:"msg "+(role==="user"?"user":"ai"),
-textContent:text
-},$("chat"));
-
-$("main").scrollTop=$("main").scrollHeight;
-return d;
-}
-
-/* =================================
-   MODAL
-================================= */
-
-function modal(title,closable=true){
-const b=$("box");
-b.textContent="";
-
-el("h2",{textContent:title},b);
-$("modal").hidden=false;
-
-if(closable){
-el("button",{textContent:"Kapat",onclick:close},b);
-}
-
-const body=el("div");
-b.insertBefore(body,b.children[1]||null);
-return body;
-}
-
-function close(){
-$("modal").hidden=true;
-}
-
-/* =================================
+/* =====================================
    PROFİL
-================================= */
+===================================== */
 
-function profileForm(body,done){
-const name=el("input",{
-placeholder:"İsim",
-value:S.name
-},body);
+function updateProfileUI() {
+  const name = profile.name || "Kullanıcı";
 
-const gender=el("select",{},body);
+  document.getElementById("profileName").textContent = name;
+  document.getElementById("avatar").textContent =
+    name.charAt(0).toUpperCase();
 
-[
-["","Cinsiyet seç"],
-["erkek","Erkek"],
-["kadin","Kız"]
-].forEach(([v,t])=>{
-el("option",{value:v,textContent:t},gender);
+  document.getElementById("welcomeName").textContent = name;
+}
+
+function openProfile() {
+  document.getElementById("nameInput").value = profile.name || "";
+  document.getElementById("profileModal").style.display = "flex";
+}
+
+function closeProfile() {
+  document.getElementById("profileModal").style.display = "none";
+}
+
+function saveProfile() {
+  const name = document.getElementById("nameInput").value.trim();
+
+  if (!name) {
+    alert("Bir isim yazmalısın.");
+    return;
+  }
+
+  profile.name = name;
+  localStorage.setItem("nova_profile", JSON.stringify(profile));
+
+  updateProfileUI();
+  closeProfile();
+}
+
+/* =====================================
+   SOHBET YÖNETİMİ
+===================================== */
+
+function saveConversations() {
+  localStorage.setItem(
+    "nova_conversations",
+    JSON.stringify(conversations)
+  );
+}
+
+function createConversation() {
+  return {
+    id: Date.now().toString(),
+    title: "Yeni sohbet",
+    messages: [],
+    updated: Date.now()
+  };
+}
+
+function newChat() {
+  const chat = createConversation();
+
+  conversations.unshift(chat);
+  currentId = chat.id;
+
+  saveConversations();
+  renderHistory();
+  renderChat();
+
+  promptInput.focus();
+
+  document.getElementById("sidebar").classList.remove("open");
+}
+
+function getCurrentChat() {
+  return conversations.find(c => c.id === currentId);
+}
+
+function openChat(id) {
+  currentId = id;
+  renderHistory();
+  renderChat();
+
+  document.getElementById("sidebar").classList.remove("open");
+}
+
+function clearCurrentChat() {
+  if (!currentId) return;
+
+  if (!confirm("Bu sohbetin mesajları silinsin mi?")) return;
+
+  const chat = getCurrentChat();
+  if (!chat) return;
+
+  chat.messages = [];
+  chat.title = "Yeni sohbet";
+
+  saveConversations();
+  renderHistory();
+  renderChat();
+}
+
+function renderHistory() {
+  const container = document.getElementById("history");
+  container.innerHTML = "";
+
+  conversations.forEach(chat => {
+    const button = document.createElement("button");
+
+    button.className =
+      "history-item" + (chat.id === currentId ? " active" : "");
+
+    button.textContent = chat.title || "Yeni sohbet";
+    button.onclick = () => openChat(chat.id);
+
+    container.appendChild(button);
+  });
+}
+
+function renderChat() {
+  messageList.innerHTML = "";
+
+  const chat = getCurrentChat();
+
+  if (!chat || chat.messages.length === 0) {
+    const welcome = document.createElement("div");
+    welcome.className = "welcome";
+
+    const orb = document.createElement("div");
+    orb.className = "orb";
+
+    const title = document.createElement("h1");
+    title.textContent = "Merhaba, " + (profile.name || "Kullanıcı") + "!";
+
+    const desc = document.createElement("p");
+    desc.textContent =
+      "Ben NovaGPT. Bugün ne hakkında konuşmak istersin?";
+
+    welcome.append(orb, title, desc);
+    messageList.appendChild(welcome);
+    return;
+  }
+
+  chat.messages.forEach(msg => {
+    addMessageToDOM(msg.role, msg.content);
+  });
+
+  scrollBottom();
+}
+
+/* =====================================
+   MESAJ GÖRÜNÜMÜ
+===================================== */
+
+function addMessageToDOM(role, content) {
+  const row = document.createElement("div");
+  row.className = "message " + role;
+
+  const avatar = document.createElement("div");
+  avatar.className = "message-avatar";
+  avatar.textContent = role === "user" ? "S" : "N";
+
+  const bubble = document.createElement("div");
+  bubble.className = "bubble";
+  bubble.textContent = content;
+
+  row.append(avatar, bubble);
+  messageList.appendChild(row);
+
+  return bubble;
+}
+
+function scrollBottom() {
+  messagesBox.scrollTop = messagesBox.scrollHeight;
+}
+
+function showTyping() {
+  const typing = document.createElement("div");
+  typing.className = "typing";
+  typing.id = "typing";
+  typing.textContent = "NovaGPT yazıyor...";
+  messageList.appendChild(typing);
+  scrollBottom();
+}
+
+function hideTyping() {
+  const typing = document.getElementById("typing");
+  if (typing) typing.remove();
+}
+
+/* =====================================
+   GROQ API BAĞLANTISI
+===================================== */
+
+async function askGroq(chat) {
+  if (!API_KEY || API_KEY === "BURAYA_GROQ_API_ANAHTARINI_YAZ") {
+    throw new Error(
+      "API anahtarı henüz eklenmemiş. HTML içindeki API_KEY satırına Groq anahtarını yerleştir."
+    );
+  }
+
+  const model = document.getElementById("model").value;
+
+  const messages = [
+    {
+      role: "system",
+      content: SYSTEM_PROMPT
+    },
+    ...chat.messages
+  ];
+
+  const response = await fetch(API_URL, {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+      "Authorization": "Bearer " + API_KEY
+    },
+    body: JSON.stringify({
+      model: model,
+      messages: messages,
+      temperature: 0.7,
+      max_completion_tokens: 4096
+    })
+  });
+
+  const data = await response.json();
+
+  if (!response.ok) {
+    throw new Error(
+      data.error?.message || "Groq API hatası: " + response.status
+    );
+  }
+
+  const answer = data.choices?.[0]?.message?.content;
+
+  if (!answer) {
+    throw new Error("API boş yanıt döndürdü.");
+  }
+
+  return answer;
+}
+
+/* =====================================
+   MESAJ GÖNDERME
+===================================== */
+
+async function sendMessage() {
+  const text = promptInput.value.trim();
+
+  if (!text || busy) return;
+
+  if (!currentId) {
+    const chat = createConversation();
+    conversations.unshift(chat);
+    currentId = chat.id;
+  }
+
+  const chat = getCurrentChat();
+
+  if (!chat) return;
+
+  busy = true;
+  sendBtn.disabled = true;
+
+  if (chat.messages.length === 0) {
+    chat.title = text.length > 32
+      ? text.slice(0, 32) + "..."
+      : text;
+  }
+
+  const userMessage = {
+    role: "user",
+    content: text
+  };
+
+  chat.messages.push(userMessage);
+
+  addMessageToDOM("user", text);
+
+  promptInput.value = "";
+  promptInput.style.height = "45px";
+
+  saveConversations();
+  renderHistory();
+
+  showTyping();
+
+  try {
+    const answer = await askGroq(chat);
+
+    hideTyping();
+
+    chat.messages.push({
+      role: "assistant",
+      content: answer
+    });
+
+    addMessageToDOM("assistant", answer);
+
+  } catch (error) {
+    hideTyping();
+
+    const errorText = "Hata: " + error.message;
+
+    addMessageToDOM("assistant", errorText);
+
+  } finally {
+    busy = false;
+    sendBtn.disabled = false;
+
+    saveConversations();
+    renderHistory();
+    scrollBottom();
+  }
+}
+
+/* =====================================
+   KLAVYE KONTROLLERİ
+===================================== */
+
+promptInput.addEventListener("input", () => {
+  promptInput.style.height = "45px";
+  promptInput.style.height =
+    Math.min(promptInput.scrollHeight, 160) + "px";
 });
 
-gender.value=S.gender;
-
-el("button",{
-className:"main",
-textContent:"Devam",
-onclick(){
-if(!name.value.trim()||!gender.value){
-return alert("İsim ve cinsiyet gerekli.");
-}
-
-S.name=name.value.trim();
-S.gender=gender.value;
-
-save();
-render();
-done();
-}
-},body);
-}
-
-function onboard(){
-if(!S.name||!S.gender){
-profileForm(modal("Hoş geldin",false),close);
-}
-}
-
-/* =================================
-   MODEL SEÇİMİ
-================================= */
-
-function planMenu(){
-const body=modal("Model seç");
-
-Object.keys(PLANS).forEach(p=>{
-const b=el("button",{
-className:"row"+(S.plan===p?" sel":""),
-onclick(){
-S.plan=p;
-save();
-planMenu();
-}
-},body);
-
-el("span",{
-textContent:p+(S.plan===p?" ✓":"")
-},b);
-
-el("span",{
-textContent:PLANS[p]
-},b);
-});
-}
-
-/* =================================
-   ESKİ SOHBETLER
-================================= */
-
-function oldChats(){
-const body=modal("Eski sohbetler");
-
-if(!S.chats.length){
-el("p",{textContent:"Henüz sohbet yok."},body);
-}
-
-S.chats.forEach(c=>{
-const row=el("div",{className:"row"},body);
-
-el("button",{
-textContent:c.title,
-onclick(){
-if(busy)return;
-chat=c;
-render();
-close();
-}
-},row);
-
-el("button",{
-textContent:"🗑",
-style:"width:60px",
-onclick(){
-if(busy||!confirm("Silinsin mi?"))return;
-
-S.chats=S.chats.filter(x=>x!==c);
-if(chat===c)chat=null;
-
-save();
-render();
-oldChats();
-}
-},row);
-});
-}
-
-/* =================================
-   GITHUB BULUT YEDEĞİ
-================================= */
-
-function cloud(){
-const body=modal("Buluta kaydet");
-
-el("p",{
-textContent:"Sohbetlerin gizli GitHub Gist'e kaydedilir. Groq API anahtarı yedeklenmez."
-},body);
-
-const t=el("input",{
-type:"password",
-placeholder:"GitHub token",
-value:S.token||""
-},body);
-
-const api=async(path,opt={})=>{
-const r=await fetch("https://api.github.com/gists"+path,{
-...opt,
-headers:{
-Authorization:"Bearer "+t.value.trim(),
-Accept:"application/vnd.github+json"
-}
+promptInput.addEventListener("keydown", event => {
+  if (event.key === "Enter" && !event.shiftKey) {
+    event.preventDefault();
+    sendMessage();
+  }
 });
 
-if(!r.ok)throw new Error("GitHub hatası "+r.status);
-return r.json();
-};
-
-const find=async()=>
-(await api("?per_page=100")).find(g=>g.files["nova.json"]);
-
-el("button",{
-className:"main",
-textContent:"Kaydet",
-async onclick(){
-try{
-S.token=t.value.trim();
-save();
-
-const data=JSON.stringify({
-name:S.name,
-gender:S.gender,
-plan:S.plan,
-chats:load().chats
-});
-
-const old=await find();
-
-await api(old?"/"+old.id:"",{
-method:old?"PATCH":"POST",
-body:JSON.stringify({
-description:"NovaGPT yedek",
-public:false,
-files:{"nova.json":{content:data}}
-})
-});
-
-alert("Buluta kaydedildi ✓");
-}catch(e){
-alert(e.message);
-}
-}
-},body);
-
-el("button",{
-textContent:"Buluttan geri yükle",
-async onclick(){
-try{
-S.token=t.value.trim();
-
-const old=await find();
-if(!old)return alert("Yedek bulunamadı.");
-
-const g=await api("/"+old.id);
-const f=g.files["nova.json"];
-
-const data=JSON.parse(
-f.truncated?await(await fetch(f.raw_url)).text():f.content
-);
-
-if(!confirm("Bu cihazdaki sohbetlerin yerine yedek gelecek. Olur mu?"))return;
-
-Object.assign(S,data);
-chat=null;
-save();
-render();
-close();
-
-}catch(e){
-alert(e.message);
-}
-}
-},body);
-}
-
-/* =================================
-   MENÜ
-================================= */
-
-function newChat(){
-if(busy)return;
-chat=null;
-files=[];
-showChips();
-render();
-}
-
-const ACTIONS={
-cloud,
-profile:()=>profileForm(modal("Profili düzenle"),close),
-old:oldChats,
-new:newChat,
-plan:planMenu,
-
-logout(){
-if(busy||!confirm("Bu cihazdaki veriler silinecek. Emin misin?"))return;
-localStorage.removeItem("nova");
-location.reload();
-}
-};
-
-$("gear").onclick=()=>$("drawer").hidden=false;
-$("newBtn").onclick=newChat;
-
-$("drawer").onclick=e=>{
-const a=e.target.dataset.a;
-
-if(a||e.target===$("drawer")){
-$("drawer").hidden=true;
-}
-
-if(a)ACTIONS[a]();
-};
-
-/* =================================
-   DOSYA VE FOTOĞRAF
-================================= */
-
-function showChips(){
-$("chips").textContent=
-files.map(f=>"📎 "+f.name).join("  ");
-
-$("send").textContent=
-$("q").value||files.length?"➤":"🎙";
-}
-
-function shrink(file){
-return new Promise((ok,no)=>{
-const img=new Image();
-
-img.onload=()=>{
-const k=Math.min(1,1024/Math.max(img.width,img.height));
-
-const c=el("canvas",{
-width:img.width*k,
-height:img.height*k
-});
-
-c.getContext("2d").drawImage(img,0,0,c.width,c.height);
-
-URL.revokeObjectURL(img.src);
-ok(c.toDataURL("image/jpeg",.7));
-};
-
-img.onerror=()=>no(new Error("Fotoğraf açılamadı"));
-img.src=URL.createObjectURL(file);
-});
-}
-
-$("plus").onclick=()=>$("file").click();
-
-$("file").onchange=async()=>{
-for(const f of $("file").files){
-try{
-if(f.type.startsWith("image/")){
-files.push({name:f.name,image:await shrink(f)});
-}
-else if(f.size<100000){
-files.push({name:f.name,text:await f.text()});
-}
-else{
-alert(f.name+" çok büyük (en fazla 100 KB).");
-}
-}catch(e){
-alert(e.message);
-}
-}
-
-$("file").value="";
-showChips();
-};
-
-$("q").oninput=showChips;
-
-/* =================================
-   GROQ API MESAJ GÖNDERME
-================================= */
-
-$("form").onsubmit=async e=>{
-e.preventDefault();
-
-if(busy)return;
-
-const text=$("q").value.trim();
-
-if(!text&&!files.length)return listen();
-
-// Sabit API anahtarı kontrolü
-if(!API_KEY||API_KEY==="gsk_ORNEK_API_123456"){
-return alert("Kodun başındaki API_KEY satırına gerçek Groq anahtarını yaz.");
-}
-
-const images=files.filter(f=>f.image);
-
-const content=[
-text,
-...files.filter(f=>f.text!==undefined)
-.map(f=>`\n--- ${f.name} ---\n${f.text}`)
-].join("")||"Bu fotoğrafı anlat.";
-
-const show=[
-text,
-...files.map(f=>"📎 "+f.name)
-].filter(Boolean).join("\n");
-
-if(!chat){
-chat={
-title:(text||files[0].name).slice(0,30),
-messages:[]
-};
-S.chats.unshift(chat);
-}
-
-chat.messages.push({
-role:"user",
-content,
-show
-});
-
-$("q").value="";
-files=[];
-showChips();
-render();
-
-const out=bubble("assistant","Düşünüyorum...");
-busy=true;
-
-try{
-
-const messages=[
-{
-role:"system",
-content:`Sen NovaGPT'sin. Türkçe konuş. Kullanıcı: ${S.name} ${S.gender==="kadin"?"Hanım":"Bey"}. Yardımcı, açık ve doğru cevaplar ver.`
-},
-...chat.messages.map(m=>({
-role:m.role,
-content:m.content
-}))
-];
-
-if(images.length){
-messages[messages.length-1].content=[
-{type:"text",text:content},
-...images.map(f=>({
-type:"image_url",
-image_url:{url:f.image}
-}))
-];
-}
-
-const r=await fetch(API_URL,{
-method:"POST",
-headers:{
-"Content-Type":"application/json",
-Authorization:"Bearer "+API_KEY
-},
-body:JSON.stringify({
-model:images.length?VISION:(PLANS[S.plan]||PLANS.Free),
-messages,
-max_tokens:4096
-})
-});
-
-const j=await r.json().catch(()=>({}));
-
-if(!r.ok){
-throw new Error(
-r.status+" "+
-(j.error?.message||j.detail||j.message||"API hatası")
-);
-}
-
-const answer=(j.choices?.[0]?.message?.content||"")
-.replace(/<think>[\s\S]*?<\/think>/g,"")
-.trim();
-
-if(!answer)throw new Error("Boş cevap geldi.");
-
-chat.messages.push({
-role:"assistant",
-content:answer
-});
-
-out.textContent=answer;
-
-}catch(err){
-chat.messages.pop();
-out.textContent="Hata: "+err.message;
-$("q").value=text;
-showChips();
-}
-
-busy=false;
-save();
-};
-
-/* =================================
+/* =====================================
    SESLE YAZMA
-================================= */
+===================================== */
 
-function listen(){
-const R=window.SpeechRecognition||window.webkitSpeechRecognition;
+function startVoice() {
+  const SpeechRecognition =
+    window.SpeechRecognition ||
+    window.webkitSpeechRecognition;
 
-if(!R){
-return alert("Bu tarayıcı sesle yazmayı desteklemiyor.");
+  if (!SpeechRecognition) {
+    alert("Tarayıcın sesle yazmayı desteklemiyor.");
+    return;
+  }
+
+  const recognition = new SpeechRecognition();
+
+  recognition.lang = "tr-TR";
+  recognition.interimResults = false;
+
+  recognition.onresult = event => {
+    const result = event.results[0][0].transcript;
+
+    promptInput.value +=
+      (promptInput.value ? " " : "") + result;
+  };
+
+  recognition.onerror = () => {
+    alert("Ses tanıma sırasında bir hata oluştu.");
+  };
+
+  recognition.start();
 }
 
-const r=new R();
-r.lang="tr-TR";
+/* =====================================
+   MOBİL MENÜ
+===================================== */
 
-r.onresult=e=>{
-$("q").value=e.results[0][0].transcript;
-showChips();
-};
-
-r.onerror=()=>alert("Ses alınamadı.");
-r.start();
+function toggleSidebar() {
+  document.getElementById("sidebar").classList.toggle("open");
 }
 
-/* =================================
-   HAREKETLİ MAVİ DALGA
-================================= */
-
-const cv=$("orb");
-const g=cv.getContext("2d");
-
-cv.width=cv.height=600;
-
-function draw(t){
-requestAnimationFrame(draw);
-
-if(chat)return;
-
-const s=t/1000;
-const speed=busy?3:1;
-
-g.clearRect(0,0,600,600);
-
-g.save();
-g.translate(300,300);
-g.rotate(s*.08);
-g.globalCompositeOperation="lighter";
-
-for(let i=0;i<180;i++){
-const a=i/180*Math.PI*2;
-
-const wave=
-Math.sin(a*6+s*2*speed)+
-Math.sin(a*11-s*3*speed);
-
-const spike=i%15===0?55:0;
-
-const len=
-90+wave*28+spike+
-Math.sin(i*7.3+s*speed)*18;
-
-const x=Math.cos(a);
-const y=Math.sin(a);
-const R=100+Math.sin(s*2*speed)*5;
-
-for(let d=0;d<len;d+=7){
-g.fillStyle=
-`hsla(${175+d/5},80%,55%,${.75*(1-d/(len+10))})`;
-
-g.fillRect(
-x*(R+d)-2,
-y*(R+d)-2,
-4,4
-);
-}
-
-g.fillStyle="#8ff";
-g.beginPath();
-g.arc(x*(R+len),y*(R+len),2.2,0,7);
-g.fill();
-}
-
-g.restore();
-}
-
-/* =================================
+/* =====================================
    BAŞLAT
-================================= */
+===================================== */
 
-render();
-onboard();
-requestAnimationFrame(draw);
+function initialize() {
+  updateProfileUI();
 
+  if (conversations.length > 0) {
+    currentId = conversations[0].id;
+  } else {
+    const chat = createConversation();
+    conversations.push(chat);
+    currentId = chat.id;
+    saveConversations();
+  }
+
+  renderHistory();
+  renderChat();
+
+  if (!profile.name) {
+    openProfile();
+  }
+}
+
+initialize();
 </script>
+
 </body>
 </html>
